@@ -6,6 +6,31 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <script>
+function orderNow(product, sizeId) {
+    var size = document.getElementById(sizeId).value;
+
+    if (size === "Select Size") {
+        alert("Please select size");
+        return;
+    }
+
+    var message =
+        "Hello, I want to order:\n" +
+        "Product: " + product + "\n" +
+        "Size: " + size + "\n" +
+        "Price: ₹350\n" +
+        "Name:\nAddress:\nPhone:";
+
+    var url = "https://wa.me/919677468226?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+}
+</script>
+
+    <!-- Limited Offer Banner -->
+<div class="offer-banner">
+    🔥 LIMITED OFFER – WOMEN NIGHT WEAR @ ₹350 ONLY! 🔥
+</div>
 
     <!-- Header -->
     <header>
@@ -22,51 +47,66 @@
     </nav>
 
     <!-- Home Section -->
-    <section id="home" class="section">
-        <h2>Welcome to MY FASHION</h2>
-        <p>We provide stylish dresses for everyone.  
-        All types of clothes available in all colours.</p>
-    </section>
-
-    <!-- Products Section -->
     <section id="products" class="section">
-        <h2>Our Products</h2>
-        <ul>
-            <li>Men Dresses</li>
-            <li>Women Dresses</li>
-            <li>Kids Wear</li>
-            <li>Casual & Party Wear</li>
-            <li>All Colours Available</li>
-        </ul>
-    </section>
+    <h2>Women Night Wear Collection</h2>
+    <p class="cod">✅ Cash on Delivery Available</p>
 
-    <!-- About Section -->
-    <section id="about" class="section">
-        <h2>About Us</h2>
-        <p>
-            MY FASHION is a cloth marketing business based in Pondicherry.  
-            We offer quality dresses for everyone with modern designs and affordable prices.
-        </p>
-    </section>
+    <div class="product-list">
 
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <h2>Contact Us</h2>
-        <p><strong>Phone:</strong> 9677468226</p>
-        <p><strong>Email:</strong> mohammedyousuf0798@gmail.com</p>
-        <p><strong>Location:</strong> Pondicherry</p>
+        <!-- PRODUCT CARD -->
+        <div class="product">
+            <img src="images/night1.jpg" alt="Cotton Nighty">
+            <h3>Cotton Nighty</h3>
+            <p class="price">₹350 ONLY</p>
 
-        <a class="whatsapp" 
-           href="https://wa.me/919677468226" 
-           target="_blank">
-           Chat on WhatsApp
-        </a>
-    </section>
+            <select id="size1">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+            </select>
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 MY FASHION | All Rights Reserved</p>
-    </footer>
+            <button onclick="orderNow('Cotton Nighty', 'size1')">
+                Buy Now
+            </button>
+        </div>
 
-</body>
-</html>
+        <div class="product">
+            <img src="images/night2.jpg" alt="Satin Night Dress">
+            <h3>Satin Night Dress</h3>
+            <p class="price">₹350 ONLY</p>
+
+            <select id="size2">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+            </select>
+
+            <button onclick="orderNow('Satin Night Dress', 'size2')">
+                Buy Now
+            </button>
+        </div>
+
+        <div class="product">
+            <img src="images/night3.jpg" alt="Printed Night Suit">
+            <h3>Printed Night Suit</h3>
+            <p class="price">₹350 ONLY</p>
+
+            <select id="size3">
+                <option>Select Size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+            </select>
+
+            <button onclick="orderNow('Printed Night Suit', 'size3')">
+                Buy Now
+            </button>
+        </div>
+
+    </div>
+</section>
